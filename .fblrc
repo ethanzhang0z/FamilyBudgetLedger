@@ -1,0 +1,6 @@
+# default currency
+currency=USD
+
+# default ledger file
+ledger=ledger.fbl
+

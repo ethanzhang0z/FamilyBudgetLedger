@@ -1,0 +1,24 @@
+AGENTS.md
+.claude
+# editor
+.DS_Store
+*.swp
+CLAUDE.md
+# runtime state
+.dpp_state.json
+
+# python
+__pycache__
+*.pyc
+*.egg-info/
+
+# envs
+.env
+venv/
+
+# builds
+build/
+dist/
+coverage/
+tmp/
+.idea/
