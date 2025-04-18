@@ -8,5 +8,8 @@ Planned pieces:
 - CSV import/export for quick edits
 - Rough tests and notes; no builds required
 
-This is a hobby project; not production-ready.
+Usage sketches:
+- Add: `python -m src.cli add expense groceries 35.20 apples`
+- Balance: `python -m src.cli balance`
 
+This is a hobby project; not production-ready.
