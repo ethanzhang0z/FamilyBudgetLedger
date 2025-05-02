@@ -55,3 +55,10 @@ def balance(entries: List[Entry]) -> float:
             total -= e.amount
     return total
 
+
+def category_totals(entries: List[Entry]) -> dict:
+    totals: dict = {}
+    for e in entries:
+        sign = 1.0 if e.kind == "income" else -1.0
+        totals[e.category] = totals.get(e.category, 0.0) + sign * e.amount
+    return totals

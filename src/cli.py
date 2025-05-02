@@ -20,6 +20,9 @@ def main():
     show = sub.add_parser("balance", help="Show balance")
     show.add_argument("--file", default="ledger.fbl")
 
+    cats = sub.add_parser("categories", help="Show per-category totals")
+    cats.add_argument("--file", default="ledger.fbl")
+
     args = p.parse_args()
 
     if args.cmd == "add":
@@ -35,8 +38,12 @@ def main():
     elif args.cmd == "balance":
         ents = load_ledger(Path(args.file))
         print(f"Balance: {balance(ents):.2f}")
+    elif args.cmd == "categories":
+        from .ledger import category_totals
+        ents = load_ledger(Path(args.file))
+        for k, v in sorted(category_totals(ents).items()):
+            print(f"{k}: {v:.2f}")
 
 
 if __name__ == "__main__":
     main()
-
